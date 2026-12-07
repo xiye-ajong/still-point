@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>為什麼身體需要先「暫停」，才能真正放鬆？｜西也阿中・四全之道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice-cyan: #B9DCE3;
+    --ice-cyan-soft: #D7EAEF;
+    --celadon: #B7CCB4;
+    --ivory: #F6F3EC;
+    --oat: #DDD4C3;
+    --sand: #EAE0CE;
+    --cinnabar: #C85A44;
+    --ink: #1C1E21;
+    --ink-muted: #4A5056;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.25;
+    background-image: radial-gradient(rgba(28,30,33,0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Upper Menu Bar */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(28, 30, 33, 0.08);
+  }
+
+  .brand-pill {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(28, 30, 33, 0.14);
+  }
+
+  .menu-btn {
+    background: transparent;
+    border: 1px solid rgba(28, 30, 33, 0.18);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .menu-btn:hover, .menu-btn.active {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+
+  .menu-btn.accent-btn {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+    font-weight: 700;
+  }
+
+  .menu-btn.accent-btn:hover, .menu-btn.accent-btn.active {
+    background: var(--cinnabar);
+    color: var(--ivory);
+  }
+
+  /* Bottom-Left Navigation (Safe from Netlify Logo on Bottom-Right) */
+  .bottom-left-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.94);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(28, 30, 33, 0.18);
+    box-shadow: 0 4px 16px rgba(28, 30, 33, 0.06);
+  }
+
+  .nav-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .nav-arrow:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  .page-counter {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: var(--cinnabar);
+    z-index: 61;
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer (Top-Right / Side Panel, stays clear of Bottom-Right Netlify Logo) */
+  .notes-drawer {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    width: min(420px, calc(100vw - 48px));
+    max-height: calc(100vh - 170px);
+    background: rgba(246, 243, 236, 0.97);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 22px 24px;
+    z-index: 55;
+    box-shadow: 0 16px 40px rgba(28, 30, 33, 0.14);
+    overflow-y: auto;
+    transform: translateX(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+  }
+
+  .notes-drawer.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(28, 30, 33, 0.12);
+  }
+
+  .notes-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cinnabar);
+  }
+
+  .notes-close {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+  }
+
+  .notes-content {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .notes-content p + p {
+    margin-top: 12px;
+  }
+
+  /* Slides */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 92px 7vw 96px 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .bg-cyan {
+    background: linear-gradient(180deg, var(--ice-cyan) 0%, var(--ice-cyan-soft) 72%, var(--celadon) 100%);
+  }
+  .bg-ivory { background: var(--ivory); }
+  .bg-celadon-soft {
+    background: linear-gradient(135deg, var(--ivory) 0%, #EDF3EE 100%);
+  }
+
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1.5px solid var(--ink);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cinnabar);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+    line-height: 1.22;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    line-height: 1.28;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 820px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .split-wide-img {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 44px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .cink-card {
+    background: var(--ivory);
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    border-radius: 22px;
+    padding: 32px 34px;
+    box-shadow: 0 8px 24px rgba(28, 30, 33, 0.04);
+  }
+
+  .cink-card.accent {
+    background: var(--ice-cyan-soft);
+    border-color: var(--ink);
+  }
+
+  .cink-card.warn {
+    background: #FDF5F2;
+    border-color: var(--cinnabar);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .accent-text { color: var(--cinnabar); }
+
+  .card-kpi {
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .big-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .big-list li {
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    line-height: 1.45;
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .big-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .quote-box {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    padding: 14px 18px;
+    background: var(--sand);
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 16px;
+  }
+
+  .img-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    max-height: 70vh;
+  }
+
+  .img-frame img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    box-shadow: 0 12px 32px rgba(28, 30, 33, 0.08);
+    background: var(--ivory);
+  }
+
+  @media (max-width: 1024px) {
+    .section-menu { display: none; }
+    .tool-menu { border-left: none; padding-left: 0; margin-left: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .split, .split-wide-img, .card-grid-2, .card-grid-3 {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .img-frame img { max-height: 36vh; }
+    .slide { padding: 80px 24px 92px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Upper Menu -->
+  <header class="top-nav">
+    <a href="https://xiye-ajong.github.io/" class="brand-pill" style="text-decoration:none;">
+      <span class="brand-dot"></span>
+      <span>四全之道 · 總目錄</span>
+    </a>
+    <div class="nav-right">
+      <nav class="section-menu" id="sectionMenu">
+        <button class="menu-btn active" data-goto="0">封面</button>
+        <button class="menu-btn" data-goto="1">核心原則</button>
+        <button class="menu-btn" data-goto="2">三階段</button>
+        <button class="menu-btn" data-goto="4">辨識邊界</button>
+        <button class="menu-btn" data-goto="5">CV-4 徒手</button>
+        <button class="menu-btn" data-goto="7">自我練習</button>
+      </nav>
+      <div class="tool-menu">
+        <button class="menu-btn accent-btn" id="notesBtn">講稿</button>
+        <button class="menu-btn" id="fsBtn">全螢幕</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="演講講稿">
+    <div class="notes-header">
+      <span class="notes-title" id="notesTitle">第 01 頁講稿</span>
+      <button class="notes-close" id="notesClose" aria-label="關閉講稿">✕</button>
+    </div>
+    <div class="notes-content" id="notesContent"></div>
+  </aside>
+
+  <!-- Slides -->
+  <main class="deck" id="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide bg-cyan active" data-note="在顱薦椎療法（CST）中，Still Point（靜止點）可理解為身體從原有節律進入短暫停頓，再重新建立節律的過程。它的本質不是治療師用手把身體按停，而是透過極輕柔的接觸與低干預的陪伴，讓身體在安全感中自行按下暫停鍵，完成一次深層的校準與重啟。">
+      <span class="tag-pill">四全之道 · 神經調節</span>
+      <h1>為什麼身體需要先「暫停」，才能真正放鬆？</h1>
+      <p class="subtitle">周天靜息重整 × CST 靜止點 × 自我調節練習</p>
+      <p style="margin-top: 32px; font-family: 'Noto Serif TC', serif; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--ink); letter-spacing: 0.08em;">作者：西也阿中</p>
+      <p style="margin-top: 8px; font-family: 'Noto Serif TC', serif; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 500; color: var(--ink-muted); letter-spacing: 0.1em;">「靈魂、能量、內氣、菌叢」四全之道</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide bg-ivory" data-note="這個概念最具價值的典範轉移，在於把調理從主動施力、強行解除張力，轉向先降低外在干預，為身體創造自行調節的條件。將 Regulate Before You Release（先安撫神經，再處理組織）與靜止點整合，就成為 Pause → Regulate → Reorganize 的實務操作哲學。">
+      <span class="tag-pill">典範轉移</span>
+      <h2>不強迫改變，而是創造條件</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">核心理念</span></div>
+          <p class="card-kpi">Regulate Before You Release<br>先安撫神經，再處理組織</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">操作原則</span></div>
+          <p class="card-kpi">Pause → Regulate → Reorganize<br>暫停 → 調節 → 重新組織</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide bg-celadon-soft" data-note="靜止點通常呈現三個連續階段。第一階段減速與沉靜（Deceleration）：減少刺激、警覺下降、呼吸變慢。第二階段靜止與整合（Still Point）：節律微弱或暫停，肌肉張力下降，操作者不干預、安靜守候（不等於腦部活動停止）。第三階段重新啟動（Re-emergence）：節律再次浮現，感覺與動作調節重新整合。">
+      <span class="tag-pill">神經生理工作模型</span>
+      <h2>靜止點的三階段動態歷程</h2>
+      <div class="card-grid-3">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">1.</span> 減速沉靜</div>
+          <div class="quote-box">Deceleration</div>
+          <p class="card-kpi">感覺輸入減少<br>警覺下降、降低刺激</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">2.</span> 靜止整合</div>
+          <div class="quote-box">Still Point</div>
+          <p class="card-kpi">注意力與張力趨靜<br>不干預、安靜等待</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">3.</span> 重新啟動</div>
+          <div class="quote-box">Re-emergence</div>
+          <p class="card-kpi">感覺動作重新整合<br>觀察、順應新節律</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide bg-ivory" data-note="為了保持科學誠實度，必須區分古典 CST 敘事與現代實證邊界：第一，放鬆常伴隨交感喚醒下降，但不代表每次靜止點都必然產生迷走神經活化。第二，外在刺激減少後，中樞有機會在低雜訊下重新校準感覺與姿勢控制。第三，呼吸與張力改變會影響筋膜受力，但不能直接認定靜止點會解除筋膜沾黏。">
+      <span class="tag-pill">科學誠實度</span>
+      <h2>三大生理概念與實證邊界</h2>
+      <div class="card-grid-3">
+        <div class="cink-card">
+          <div class="card-title">自主神經調節</div>
+          <p class="card-kpi">交感喚醒下降<br>不必然等同迷走活化</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title">感覺運動整合</div>
+          <p class="card-kpi">外在雜訊降低<br>重校姿勢與張力控制</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title">筋膜與體液張力</div>
+          <p class="card-kpi">影響機械受力<br>不直接宣稱解除沾黏</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide bg-celadon-soft" data-note="實務上必須區分療癒性靜止點（平緩降速、重啟後更飽滿對稱）與訊號停頓 Significance Detector（毫無徵兆驟停、反映創傷或防衛卡點）。此外，對高度警覺或創傷個案而言，刺激驟降可能引發焦慮，此時 Pause 需要透過穩定可預測的輕觸提供安全錨點；靜止點不是固定三階段，也不是越久越好，不適即停。">
+      <span class="tag-pill">關鍵辨識與安全</span>
+      <h2>靜止點 vs 訊號停頓</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">療癒性靜止點</span> Still Point</div>
+          <p class="card-kpi">平緩漸進降速、溫柔停下<br>重啟後更對稱、飽滿順滑</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">訊號停頓</span> Significance Detector</div>
+          <p class="card-kpi">毫無徵兆驟停（防衛警報）<br>高警覺個案須先建立<strong>安全錨點</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide bg-ivory" data-note="CV-4（第四腦室壓迫技術）精要：個案仰臥，操作者雙手掌心向上、四指在後腦下方交疊呈托盤狀，以大魚際肌 5 克輕觸枕骨鱗部，大拇指自然放鬆朝向肩部外側。嚴格避開兩側枕乳縫（正下方通往頸靜脈孔，穿過迷走神經與內頸靜脈）與第一頸椎橫突。操作原則為：跟著左右變窄（伸展相），輕擋左右變寬（屈曲相），像棉花牆溫柔阻擋，守候靜止點自然重啟。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">古典徒手技術</span>
+          <h2>CV-4 第四腦室壓迫</h2>
+          <ul class="big-list">
+            <li><strong>大魚際肌 5 克</strong>輕托枕骨鱗部</li>
+            <li><strong>嚴格避開枕乳縫</strong>（頸靜脈孔）</li>
+            <li>跟著<strong>左右變窄</strong>，輕擋<strong>左右變寬</strong></li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/cv4_hold.jpg?v=1" alt="CV-4 仰臥手位示意圖">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide bg-celadon-soft" data-note="為什麼屈曲相反而是展開、伸展相反而是收攏？因為 CST 是以顱底中央的蝶枕關節（SBS）折角來命名。把頭顱想像成一顆裝滿水的氣球：SBS 向上拱起、底部夾角變小（屈曲），頭顱前後變短，容積守恆下左右自然鼓出變寬展開，全身成對骨骼同步外旋；SBS 向下攤平、夾角變大（伸展），前後拉長，左右隨之變窄收攏，四肢同步內旋。">
+      <span class="tag-pill">力學直覺</span>
+      <h2>為什麼「屈曲」是展開？</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">屈曲相</span> Flexion</div>
+          <p class="card-kpi">SBS 上拱、夾角變小<br>前後變短 → <strong>左右變寬展開</strong>（外旋）</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">伸展相</span> Extension</div>
+          <p class="card-kpi">SBS 下沉、夾角變大<br>前後變長 → <strong>左右變窄收攏</strong>（內旋）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide bg-ivory" data-note="日常自我簡易練習一（大腿對稱引導）：仰臥或舒適坐姿，雙手以約 5 克極輕重量平放於雙側大腿上，感受下肢隨呼吸與內在張力產生的細微內旋與外旋。感覺大腿微微向內轉就順著它走；輪到它想向外轉，給予如一片羽毛般的輕微阻力。幾個循環後進入短暫停頓，等待身體自然恢復律動。每天 10 至 15 分鐘，讓身體從值班切換回下班。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">自我練習 ①</span>
+          <h2>大腿對稱引導</h2>
+          <ul class="big-list">
+            <li>雙手 <strong>5 克輕放</strong>雙側大腿</li>
+            <li>順著<strong>內旋</strong>，如羽毛輕擋<strong>外旋</strong></li>
+            <li>每天 <strong>10–15 分鐘</strong>，不硬撐</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/thigh_self.jpg?v=1" alt="大腿對稱自我引導練習">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide bg-cyan" data-note="日常自我練習二（頭部網球法／軟質花生球）：不建議自己舉手托頭（肩頸用力反而干擾放鬆）。將兩顆網球裝入襪子綁緊，或使用偏軟有彈性的瑜伽花生球（過硬則鋪折疊毛巾緩衝），仰臥對稱墊在枕骨鱗部約兩耳尖連線水平處，雙手放回腹部靜躺 10 至 15 分鐘，靠重力與球體彈性自動形成溫柔阻力牆。最後務必牢記醫療邊界：急性顱內出血、腦動脈瘤、急性中風、近期嚴重腦外傷、未癒合顱骨骨折、延腦疝脫高風險與三歲以下嬰幼兒絕對禁止頭部誘導。">
+      <span class="tag-pill">自我練習 ② × 安全紅線</span>
+      <h2>頭部網球法與醫療禁忌</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">網球 / 軟質花生球</span></div>
+          <p class="card-kpi">墊於枕骨鱗部（過硬鋪毛巾）<br>重力＋彈性自動輕擋，靜躺 10–15 分鐘</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">絕對禁忌症</span>（非醫療替代）</div>
+          <p class="card-kpi">顱內出血 · 動脈瘤 · 急性中風<br>嚴重腦外傷 · 3 歲以下嬰幼兒禁用</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom-Left Navigation -->
+  <div class="bottom-left-nav">
+    <button class="nav-arrow" id="prevBtn" aria-label="上一頁">←</button>
+    <span class="page-counter" id="pageCounter">01 / 09</span>
+    <button class="nav-arrow" id="nextBtn" aria-label="下一頁">→</button>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCounter = document.getElementById('pageCounter');
+  const progressBar = document.getElementById('progressBar');
+  const menuBtns = Array.from(document.querySelectorAll('.menu-btn[data-goto]'));
+  const fsBtn = document.getElementById('fsBtn');
+  const notesBtn = document.getElementById('notesBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesClose = document.getElementById('notesClose');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesContent = document.getElementById('notesContent');
+
+  let current = 0;
+  const total = slides.length;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+
+    const curStr = String(current + 1).padStart(2, '0');
+    const totStr = String(total).padStart(2, '0');
+    pageCounter.textContent = `${curStr} / ${totStr}`;
+    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+
+    // Update speaker notes
+    notesTitle.textContent = `第 ${curStr} 頁講稿`;
+    notesContent.innerHTML = `<p>${slides[current].dataset.note || ''}</p>`;
+
+    // Highlight section button
+    let activeSection = 0;
+    menuBtns.forEach(btn => {
+      const target = Number(btn.dataset.goto);
+      if (current >= target) activeSection = target;
+    });
+    menuBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.goto) === activeSection);
+    });
+  }
+
+  function go(idx) {
+    current = Math.max(0, Math.min(total - 1, idx));
+    render();
+  }
+
+  function toggleNotes() {
+    const isOpen = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', isOpen);
+  }
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (req) {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(docEl).catch(() => toggleZenMode());
+      } else {
+        exit?.call(document);
+      }
+    } else {
+      toggleZenMode();
+    }
+  }
+
+  function toggleZenMode() {
+    const zen = document.body.classList.toggle('zen-mode');
+    fsBtn.textContent = zen ? '恢復選單' : '全螢幕';
+    document.querySelector('.brand-pill').style.display = zen ? 'none' : 'flex';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    fsBtn.textContent = document.webkitFullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+  notesBtn.addEventListener('click', toggleNotes);
+  notesClose.addEventListener('click', toggleNotes);
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => go(Number(btn.dataset.goto)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) go(current + 1);
+    if (diff > 50) go(current - 1);
+  }, { passive: true });
+
+  render();
+</script>
+</body>
+</html>
